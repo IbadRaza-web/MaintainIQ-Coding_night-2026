@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaintainIQ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <div id="app-layout">
+        <aside id="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <i class="fas fa-qrcode"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>MaintainIQ</h1>
+                    <p>Scan. Report. Maintain.</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-view="dashboard">
+                        <i class="fas fa-th-large"></i>
+                        <span>Dashboard</span>
+                    </li>
+                    <li class="nav-item" data-view="assets">
+                        <i class="fas fa-boxes"></i>
+                        <span>Assets</span>
+                    </li>
+                    <li class="nav-item" data-view="issues">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Issues</span>
+                    </li>
+                    <li class="nav-item" data-view="maintenance">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Scheduled Maintenance</span>
+                    </li>
+                    <li class="nav-item" data-view="technicians">
+                        <i class="fas fa-users"></i>
+                        <span>Technicians</span>
+                    </li>
+                    <li class="nav-item" data-view="analytics">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analytics</span>
+                    </li>
+                    <li class="nav-item" data-view="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span>Notifications</span>
+                    </li>
+                    <li class="nav-item" data-view="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p class="campus-name">SMIT Technology Campus</p>
+                <span class="role-badge">
+                    <i class="fas fa-user-shield"></i>
+                    Administrator view
+                </span>
+                <button id="btn-reset-data-sidebar" class="btn-reset-sidebar">
+                    <i class="fas fa-undo-alt"></i> Reset Data
+                </button>
+            </div>
+        </aside>
+        <div id="content-area">
+            <header>
+                <div class="header-left">
+                    <div class="logo">
+                        <i class="fas fa-qrcode"></i>
+                        <span>MaintainIQ</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <span class="role-badge-header">
+                        <i class="fas fa-user-shield"></i>
+                        Administrator
+                    </span>
+                </div>
+            </header>
+
+            <div class="toolbar">
+                <div class="search-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="search" id="asset-search" placeholder="Search assets...">
+                </div>
+                <select id="filter-status">
+                    <option value="">All Statuses</option>
+                    <option value="Operational">Operational</option>
+                    <option value="Issue Reported">Issue Reported</option>
+                    <option value="Under Inspection">Under Inspection</option>
+                    <option value="Under Maintenance">Under Maintenance</option>
+                    <option value="Out of Service">Out of Service</option>
+                    <option value="Retired">Retired</option>
+                </select>
+                <select id="filter-category">
+                    <option value="">All Categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Lab Equipment">Lab Equipment</option>
+                    <option value="HVAC">HVAC</option>
+                    <option value="Appliance">Appliance</option>
+                </select>
+                <select id="filter-location">
+                    <option value="">All Locations</option>
+                    <option value="Room 101">Room 101</option>
+                    <option value="Science Lab">Science Lab</option>
+                    <option value="Office Area">Office Area</option>
+                    <option value="Floor 2 Pantry">Floor 2 Pantry</option>
+                    <option value="Reception">Reception</option>
+                </select>
+                <button id="btn-add-asset" class="btn-primary"><i class="fas fa-plus"></i> Add Asset</button>
+            </div>
+
+            <main>
+                <section id="asset-section">
+                    <h2><i class="fas fa-cubes"></i> Assets</h2>
+                    <div id="asset-list" class="grid-layout">
+                    </div>
+                </section>
+
+                <section id="issue-section">
+                    <h2><i class="fas fa-exclamation-triangle"></i> Reported Issues</h2>
+                    <div class="issue-filters">
+                        <select id="filter-issue-status">
+                            <option value="">All Issue Statuses</option>
+                            <option value="Reported">Reported</option>
+                            <option value="Assigned">Assigned</option>
+                            <option value="Inspection Started">Inspection Started</option>
+                            <option value="Maintenance In Progress">Maintenance In Progress</option>
+                            <option value="Waiting for Parts">Waiting for Parts</option>
+                            <option value="Resolved">Resolved</option>
+                            <option value="Closed">Closed</option>
+                            <option value="Reopened">Reopened</option>
+                        </select>
+                        <select id="filter-issue-priority">
+                            <option value="">All Priorities</option>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                            <option value="Critical">Critical</option>
+                        </select>
+                    </div>
+                    <div id="issue-list" class="list-layout">
+                    </div>
+                </section>
+
+                <section id="maintenance-section" style="display: none;">
+                    <h2><i class="fas fa-calendar-check"></i> Scheduled Maintenance</h2>
+                    <div id="maintenance-list" class="list-layout"></div>
+                </section>
+
+                <section id="technicians-section" style="display: none;">
+                    <h2><i class="fas fa-users"></i> Technicians</h2>
+                    <div id="technicians-list" class="grid-layout" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));"></div>
+                </section>
+
+                <section id="analytics-section" style="display: none;">
+                    <h2><i class="fas fa-chart-line"></i> Analytics Dashboard</h2>
+                    <div id="analytics-container">
+                        <div class="analytics-grid">
+                            <div class="analytics-card" id="stat-total-assets">
+                                <h4>Total Assets</h4>
+                                <span class="stat-number">0</span>
+                            </div>
+                            <div class="analytics-card" id="stat-total-issues">
+                                <h4>Total Issues</h4>
+                                <span class="stat-number">0</span>
+                            </div>
+                            <div class="analytics-card" id="stat-open-issues">
+                                <h4>Open Issues</h4>
+                                <span class="stat-number">0</span>
+                            </div>
+                            <div class="analytics-card" id="stat-resolved-issues">
+                                <h4>Resolved Issues</h4>
+                                <span class="stat-number">0</span>
+                            </div>
+                        </div>
+                        <div class="analytics-charts">
+                            <div class="chart-box">
+                                <h4>Assets by Status</h4>
+                                <div id="asset-status-chart"></div>
+                            </div>
+                            <div class="chart-box">
+                                <h4>Issues by Priority</h4>
+                                <div id="issue-priority-chart"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="notifications-section" style="display: none;">
+                    <h2><i class="fas fa-bell"></i> Notifications</h2>
+                    <div class="notification-controls">
+                        <button id="btn-mark-read" class="btn-outline btn-sm"><i class="fas fa-check-double"></i> Mark All Read</button>
+                    </div>
+                    <div id="notifications-list" class="list-layout"></div>
+                </section>
+
+                <section id="settings-section" style="display: none;">
+                    <h2><i class="fas fa-cog"></i> Settings</h2>
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <h4>Data Management</h4>
+                            <p>Total Assets: <strong id="settings-total-assets">0</strong></p>
+                            <p>Total Issues: <strong id="settings-total-issues">0</strong></p>
+                            <p>Last Reset: <strong id="settings-last-reset">Never</strong></p>
+                            <div class="settings-actions">
+                                <button id="btn-export-data" class="btn-outline btn-sm"><i class="fas fa-download"></i> Export Data (JSON)</button>
+                                <button id="btn-import-data" class="btn-outline btn-sm"><i class="fas fa-upload"></i> Import Data (JSON)</button>
+                            </div>
+                            <input type="file" id="import-file-input" accept=".json" style="display: none;">
+                        </div>
+                        <div class="settings-card">
+                            <h4>User Role</h4>
+                            <p>Current Role: <strong id="settings-current-role">Administrator</strong></p>
+                            <select id="settings-role-select">
+                                <option value="Administrator">Administrator</option>
+                                <option value="Supervisor">Supervisor</option>
+                                <option value="Technician">Technician</option>
+                            </select>
+                            <button id="btn-update-role" class="btn-primary btn-sm"><i class="fas fa-save"></i> Update Role</button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div id="public-view" style="display: none;">
+        <div class="public-header">
+            <div class="public-brand">
+                <i class="fas fa-qrcode"></i>
+                <h1>MaintainIQ</h1>
+            </div>
+            <button id="public-back-btn" class="btn-outline">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </button>
+        </div>
+
+        <div class="public-container">
+            <div class="public-card">
+                <div class="public-asset-header">
+                    <h2 id="public-asset-name">Asset Name</h2>
+                    <span id="public-asset-status" class="status-badge">Operational</span>
+                </div>
+
+                <div class="public-asset-code">
+                    <span>Asset Code: </span>
+                    <strong id="public-asset-code">AST-001</strong>
+                </div>
+
+                <div class="public-info-grid">
+                    <div class="public-info-item">
+                        <label>Category</label>
+                        <span id="public-asset-category">Electronics</span>
+                    </div>
+                    <div class="public-info-item">
+                        <label>Location</label>
+                        <span id="public-asset-location">Room 101</span>
+                    </div>
+                    <div class="public-info-item">
+                        <label>Condition</label>
+                        <span id="public-asset-condition">Good</span>
+                    </div>
+                    <div class="public-info-item">
+                        <label>Last Service</label>
+                        <span id="public-asset-last-service">Jan 15, 2026</span>
+                    </div>
+                    <div class="public-info-item">
+                        <label>Next Service</label>
+                        <span id="public-asset-next-service">Jul 15, 2026</span>
+                    </div>
+                </div>
+
+                <div class="public-actions">
+                    <button id="public-report-issue-btn" class="btn-primary">
+                        <i class="fas fa-flag"></i> Report Issue
+                    </button>
+                </div>
+
+                <div class="public-recent-activity">
+                    <h3>Recent Activity</h3>
+                    <div id="public-recent-history">
+                        <p class="public-no-history">No recent activity to display.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="add-asset-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h2><i class="fas fa-plus-circle"></i> Add New Asset</h2>
+                <button class="modal-close"><i class="fas fa-times"></i> Close</button>
+            </header>
+            <form id="asset-form">
+                <div class="form-group">
+                    <label for="asset-code">Asset Code</label>
+                    <input type="text" id="asset-code" placeholder="e.g. AST-006" required>
+                </div>
+                <div class="form-group">
+                    <label for="asset-name">Asset Name</label>
+                    <input type="text" id="asset-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="asset-category">Category</label>
+                    <input type="text" id="asset-category" required>
+                </div>
+                <div class="form-group">
+                    <label for="asset-location">Location</label>
+                    <input type="text" id="asset-location" required>
+                </div>
+                <div class="form-group">
+                    <label for="asset-condition">Condition</label>
+                    <select id="asset-condition">
+                        <option value="excellent">Excellent</option>
+                        <option value="good">Good</option>
+                        <option value="fair">Fair</option>
+                        <option value="poor">Poor</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="modal-close btn-outline">Cancel</button>
+                    <button type="submit" id="btn-save-asset" class="btn-primary"><i class="fas fa-save"></i> Save Asset</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="details-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div id="asset-not-found-message" style="display: none;">
+                <p>Asset not found. It may have been removed.</p>
+            </div>
+            <div id="details-modal-body">
+                <header class="modal-header">
+                    <h2><i class="fas fa-info-circle"></i> Asset Details</h2>
+                    <button class="modal-close"><i class="fas fa-times"></i> Close</button>
+                </header>
+                <div id="asset-info-summary" class="info-section">
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-qrcode"></i> QR Code</h3>
+                    <div id="qr-code-container">
+                    </div>
+                    <div class="qr-actions">
+                        <button id="btn-download-qr" class="btn-outline"><i class="fas fa-download"></i> Download QR</button>
+                        <button id="btn-copy-link" class="btn-outline"><i class="fas fa-copy"></i> Copy Link</button>
+                        <button id="btn-open-asset-page" class="btn-outline"><i class="fas fa-external-link-alt"></i> Open Asset Page</button>
+                    </div>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-history"></i> Maintenance History</h3>
+                    <div id="history-timeline">
+                    </div>
+                </div>
+                <div class="business-rules-box">
+                    <h4><i class="fas fa-gavel"></i> Business Rules</h4>
+                    <ul>
+                        <li>Duplicate asset codes are rejected</li>
+                        <li>Issues cannot be resolved without a maintenance note</li>
+                        <li>Maintenance cost cannot be negative</li>
+                        <li>Closed issues can be reopened</li>
+                        <li>Retired assets remain readable but show Retired status</li>
+                    </ul>
+                </div>
+                <div class="role-actions">
+                    <h4><i class="fas fa-user-cog"></i> Role Actions</h4>
+                    <div class="role-actions-grid">
+                        <button class="btn-outline" id="btn-assign-tech"><i class="fas fa-user-plus"></i> Assign Technician</button>
+                        <button class="btn-outline" id="btn-schedule-maintenance"><i class="fas fa-calendar-check"></i> Schedule Maintenance</button>
+                        <button class="btn-outline btn-danger-outline" id="btn-retire-asset"><i class="fas fa-ban"></i> Retire Asset</button>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button id="btn-report-issue" class="btn-primary"><i class="fas fa-exclamation-circle"></i> Report Issue</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="report-issue-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h2><i class="fas fa-exclamation-circle"></i> Report Issue</h2>
+                <button class="modal-close"><i class="fas fa-times"></i> Close</button>
+            </header>
+            <form id="issue-form">
+                <div class="form-group">
+                    <label for="issue-title">Title</label>
+                    <input type="text" id="issue-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="issue-description">Description</label>
+                    <textarea id="issue-description" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="issue-category">Category</label>
+                    <input type="text" id="issue-category" required>
+                </div>
+                <div class="form-group">
+                    <label for="issue-priority">Priority</label>
+                    <select id="issue-priority">
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="issue-reporter">Reporter Name</label>
+                    <input type="text" id="issue-reporter" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="modal-close btn-outline">Cancel</button>
+                    <button type="submit" id="btn-submit-issue" class="btn-primary"><i class="fas fa-paper-plane"></i> Submit Issue</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="maintenance-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h2><i class="fas fa-wrench"></i> Record Maintenance</h2>
+                <button class="modal-close"><i class="fas fa-times"></i> Close</button>
+            </header>
+            <form id="maintenance-form">
+                <div class="form-group">
+                    <label for="maintenance-note">Maintenance Note</label>
+                    <textarea id="maintenance-note" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="maintenance-parts">Parts Used</label>
+                    <input type="text" id="maintenance-parts">
+                </div>
+                <div class="form-group">
+                    <label for="maintenance-cost">Cost ($)</label>
+                    <input type="number" id="maintenance-cost" min="0" step="0.01">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="modal-close btn-outline">Cancel</button>
+                    <button type="submit" id="btn-resolve-issue" class="btn-primary"><i class="fas fa-save"></i> Save Note</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/assets.js"></script>
+    <script src="js/issues.js"></script>
+    <script src="js/history.js"></script>
+    <script src="js/qr.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
